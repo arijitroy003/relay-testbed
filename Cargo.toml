@@ -1,0 +1,23 @@
+[package]
+name = "relay"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Asynchronous message-relay pipeline used as an integration-test fixture."
+repository = "https://github.com/neuralmagic/relay-testbed"
+
+[[bin]]
+name = "relay"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
