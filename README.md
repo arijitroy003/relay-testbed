@@ -14,11 +14,11 @@ target to wrap a measurement harness around.
 
 ```console
 $ cargo run --release
-RESULT msgs=200000 producers=4 workers=4 elapsed_ms=... throughput=... p50_us=... p99_us=...
+RESULT msgs=1000000 producers=2 workers=4 elapsed_ms=... throughput=... p50_us=... p99_us=...
 
 relay pipeline summary
-  messages            200000
-  producers           4
+  messages            1000000
+  producers           2
   workers             4
   ...
 ```
@@ -30,8 +30,8 @@ below it is a human-friendly report of the same numbers.
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
-| `-m`, `--messages` | `200000` | Total messages to push through the pipeline |
-| `-p`, `--producers` | `4` | Concurrent producer tasks |
+| `-m`, `--messages` | `1000000` | Total messages to push through the pipeline |
+| `-p`, `--producers` | `2` | Concurrent producer tasks |
 | `-w`, `--workers` | `4` | Concurrent transform workers |
 | `-s`, `--seed` | fixed | Seed for the deterministic workload generator |
 
